@@ -1,0 +1,20 @@
+class AppConstants {
+  static const bool isProduction = false;
+  static const String baseUrl = isProduction
+      ? 'https://api.streammatch.com/api'
+      : 'http://192.168.1.10:8000/api';
+
+  static const String midtransClientKey = 'Mid-client-DVruCcGVHP4p-U35';
+  static const String midtransSnapUrl =
+      'https://app.sandbox.midtrans.com/snap/v1/transactions';
+
+  static const int premiumPriceIDR = 15000;
+
+  static const String keyToken     = 'auth_token';
+  static const String keyUserId    = 'user_id';
+  static const String keyUserName  = 'user_name';
+  static const String keyUserEmail = 'user_email';
+  static const String keyIsPremium = 'is_premium';
+  static const String keyIsAdmin   = 'is_admin';
+  static const String keyAvatarUrl = 'avatar_url';
+}
