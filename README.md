@@ -1,11 +1,34 @@
-# StreamMatch
+![StreamMatch Banner](assets/images/banner.svg)
 
-StreamMatch adalah aplikasi rekomendasi streaming berbasis Flutter. Pengguna bisa menemukan film/series berdasarkan mood, swipe ala Tinder untuk match, mengelola watchlist, melacak riwayat dan progres episode, upgrade ke Premium via Midtrans, serta (khusus admin) mengelola katalog film dan melihat analitik platform.
+<div align="center">
 
-> Versi: `1.0.0+1` · SDK Dart `>=3.0.0 <4.0.0` · Flutter 3.44.8 · Material 3 · Tema gelap (`AppTheme.dark`).
+# STREAMMATCH
+
+**Satu tempat untuk semua streamingmu** — rekomendasi film/series berbasis mood, swipe ala Tinder untuk match, watchlist, riwayat, progres episode, Premium via Midtrans, plus panel admin dan analitik platform.
+
+[![Flutter](https://img.shields.io/badge/Flutter-3.44.8-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
+[![Dart](https://img.shields.io/badge/Dart-%3E%3D3.0.0_%3C4.0.0-0175C2?logo=dart&logoColor=white)](https://dart.dev)
+[![Firebase](https://img.shields.io/badge/Firebase-Auth_%2B_Core-DD2C00?logo=firebase&logoColor=white)](https://firebase.google.com)
+[![Midtrans](https://img.shields.io/badge/Midtrans-Snap_Sandbox-00B4FF?logoColor=white)](https://midtrans.com)
+[![Material 3](https://img.shields.io/badge/Material_3-Dark_Theme-7C6FF7)](https://m3.material.io)
+[![Version](https://img.shields.io/badge/version-1.0.0%2B1-1DB954)](pubspec.yaml)
+
+`Flutter 3.44.8` · `Dart >=3.0.0 <4.0.0` · `Material 3` · Tema gelap sinematik (`AppTheme.dark`) · Backend Laravel + Firebase Auth
+
+</div>
+
+> Bayangkan membuka Netflix: hero spotlight yang gelap-sinematik, deretan kartu Trending, filter platform (Netflix / Disney+ / Vidio / Prime), lalu satu ketukan untuk detail, swipe kanan untuk match, dan semuanya tercatat otomatis di riwayat. Itulah pengalaman yang dibangun StreamMatch — ungu premium (`#7C6FF7`) di atas hitam bioskop (`#0A0A0F`).
+
+## Kenapa StreamMatch
+
+| | | |
+|---|---|---|
+| **MOOD AI** | **SWIPE MATCH** | **PREMIUM** |
+| Pilih 1 dari 6 mood + durasi, AI backend mencarikan tontonan terbaik (`MoodScreen` → `recordMood` + `getByMood`). | Geser kanan = LIKE + dialog `It's a Match!`, kiri = SKIP. Stack 3 kartu + overlay LIKE/SKIP (`SwipeMatchScreen`). | Upgrade Rp 15.000 via Midtrans Snap di WebView, verifikasi otomatis, badge Premium langsung aktif. |
 
 ## Daftar Isi
 
+- [Tampilan](#tampilan)
 - [Fitur Utama](#fitur-utama)
 - [Tech Stack & Dependensi](#tech-stack--dependensi)
 - [Arsitektur & Struktur Folder](#arsitektur--struktur-folder)
@@ -22,7 +45,22 @@ StreamMatch adalah aplikasi rekomendasi streaming berbasis Flutter. Pengguna bis
 - [Cara Menjalankan](#cara-menjalankan)
 - [Testing & Analisis](#testing--analisis)
 - [Catatan Penting](#catatan-penting)
+- [Keamanan](#keamanan)
 - [Troubleshooting](#troubleshooting)
+
+## Tampilan
+
+Pengalaman ala aplikasi streaming: splash sinematik (logo scale + fade + loading dots), shell 4 tab (Beranda, Mood AI, Watchlist, Profil), home dengan banner Mood AI + banner gradient Swipe Match + chip platform + rel Trending horizontal + katalog vertikal, detail dengan poster `SliverAppBar` + badge platform/rating + tombol tonton + watchlist + konten serupa.
+
+| Layar bioskop | Yang terlihat |
+|---|---|
+| `SplashScreen` | Logo play ungu di atas glow gelap, judul STREAMMATCH, tagline, loading dots. |
+| `HomeScreen` | Header StreamMatch + tombol search, banner Mood AI (kartu gelap), banner Swipe Match (gradient ungu), chip platform, `Trending minggu ini` (kartu vertikal 138px), `Semua konten` (kartu horizontal). |
+| `DetailScreen` | Poster full-bleed dengan gradient, badge platform + rating bintang + tahun + durasi, deskripsi + tags, tombol `Tonton di {platform}` dan `Simpan Watchlist`. |
+| `SwipeMatchScreen` | Tumpukan 3 kartu poster dengan overlay LIKE/SKIP saat drag, tombol manual X/bookmark. |
+| `ProfileScreen` | Header profil + badge Free/Premium/Admin, card upgrade Premium, menu riwayat/pengaturan, card admin jika role admin. |
+
+> Galeri screenshot: taruh file PNG di `docs/screenshots/` (mis. `home.png`, `detail.png`, `swipe.png`, `profile.png`) lalu tampilkan di tabel ini. Folder `assets/images/` saat ini berisi `banner.svg` di atas; `assets/lottie/` masih kosong dan belum dideklarasikan di `pubspec.yaml`.
 
 ## Fitur Utama
 
@@ -109,7 +147,8 @@ lib/
 test/
   widget_test.dart                   # Test AuthTextField + SampleData.moods
 assets/
-  images/ (kosong) · lottie/ (kosong) # Belum dipakai, tidak dideklarasikan di pubspec
+  images/banner.svg                  # Banner sinematik README (di atas)
+  images/ (lainnya kosong) · lottie/ (kosong) # Belum dipakai, tidak dideklarasikan di pubspec
 ```
 
 ## Alur Aplikasi & Navigasi
@@ -147,12 +186,12 @@ main (StreamMatchApp)
 
 | Label | Emoji | Deskripsi | Warna |
 |---|---|---|---|
-| Santai | 😌 | Ringan & menghibur | `0xFF4FC3F7` |
-| Seru | 🔥 | Aksi & menegangkan | `0xFFFF6B35` |
-| Emosional | 🥹 | Drama & menyentuh | `0xFFEC407A` |
-| Ketawa | 😂 | Komedi & lucu | `0xFFFFD54F` |
-| Misteri | 🕵️ | Thriller & teka-teki | `0xFF7C6FF7` |
-| Inspiratif | ✨ | Motivasi & nyata | `0xFF1DB954` |
+| Santai | Santai | Ringan & menghibur | `0xFF4FC3F7` |
+| Seru | Seru | Aksi & menegangkan | `0xFFFF6B35` |
+| Emosional | Emosional | Drama & menyentuh | `0xFFEC407A` |
+| Ketawa | Ketawa | Komedi & lucu | `0xFFFFD54F` |
+| Misteri | Misteri | Thriller & teka-teki | `0xFF7C6FF7` |
+| Inspiratif | Inspiratif | Motivasi & nyata | `0xFF1DB954` |
 
 `EpisodeProgress` (`progress_service.dart`): `movieId, currentEpisode, totalEpisodes, isCompleted, lastWatchedAt`, getter `progressPercent`, `fromJson`.
 
@@ -162,9 +201,9 @@ main (StreamMatchApp)
 
 | Konstanta | Nilai |
 |---|---|
-| `isProduction` | `false` |
-| `baseUrl` | dev: `http://192.168.1.10:8000/api` · prod: `https://api.streammatch.com/api` |
-| `midtransClientKey` | `Mid-client-DVruCcGVHP4p-U35` (Sandbox) |
+| `isProduction` | dari `--dart-define=IS_PRODUCTION` (default `false`) |
+| `baseUrl` | dari `--dart-define=BASE_URL` (default dev/prod lihat kode) |
+| `midtransClientKey` | dari `--dart-define=MIDTRANS_CLIENT_KEY` (default placeholder) |
 | `midtransSnapUrl` | `https://app.sandbox.midtrans.com/snap/v1/transactions` |
 | `premiumPriceIDR` | `15000` |
 | `keyToken` | `auth_token` |
@@ -175,7 +214,14 @@ main (StreamMatchApp)
 | `keyIsAdmin` | `is_admin` |
 | `keyAvatarUrl` | `avatar_url` |
 
-Ganti `baseUrl` sesuai kondisi: emulator Android → `http://10.0.2.2:8000/api`, device fisik → `http://IP_WIFI_LAPTOP:8000/api`, production → set `isProduction=true`. Jangan commit key production ke repo publik.
+Semua nilai di atas dibaca via `String.fromEnvironment` / `bool.fromEnvironment`, jadi nilai asli tidak perlu di-commit. Cara isi saat run/build (ganti dengan nilai dari dashboard/laptop kamu, jangan commit perintah berisi key asli):
+
+```powershell
+flutter run --dart-define=BASE_URL=http://IP_LAPTOP_KAMU:8000/api --dart-define=MIDTRANS_CLIENT_KEY=Mid-client-xxxx
+flutter build apk --release --dart-define=IS_PRODUCTION=true --dart-define=BASE_URL=https://domain-kamu.com/api --dart-define=MIDTRANS_CLIENT_KEY=Mid-client-xxxx
+```
+
+Tanpa flag, app memakai default placeholder di kode (tidak akan tersambung ke backend sungguhan).
 
 ## Backend API Reference
 
@@ -277,25 +323,25 @@ Cache: `getProgress(movieId)`, `allProgress` (sort `lastWatchedAt` desc), `clear
 
 ## Theme & Design System
 
-`lib/core/theme/app_theme.dart` (`AppTheme.dark`, `useMaterial3: true`):
+`lib/core/theme/app_theme.dart` (`AppTheme.dark`, `useMaterial3: true`) — palet bioskop:
 
-| Token | Hex |
-|---|---|
-| `bg` | `0xFF0A0A0F` |
-| `bgCard` | `0xFF13131A` |
-| `bgSurface` | `0xFF1C1C26` |
-| `accent` | `0xFF7C6FF7` |
-| `accentAlt` | `0xFF4FC3F7` |
-| `accentGreen` | `0xFF1DB954` |
-| `textPrimary` | `0xFFF1F1F5` |
-| `textSecondary` | `0xFF8E8EA0` |
-| `textMuted` | `0xFF4A4A5C` |
-| `border` | `0xFF22222E` |
-| `error` | `0xFFE24B4A` |
-| `netflix` | `0xFFE50914` |
-| `disney` | `0xFF113CCF` |
-| `vidio` | `0xFF00B4FF` |
-| `prime` | `0xFF00A8E1` |
+| Token | Hex | Dipakai untuk |
+|---|---|---|
+| `bg` | `0xFF0A0A0F` | Background scaffold (hitam bioskop) |
+| `bgCard` | `0xFF13131A` | Kartu film, dialog, bottom sheet |
+| `bgSurface` | `0xFF1C1C26` | Input, chip non-aktif, placeholder poster |
+| `accent` | `0xFF7C6FF7` | Primer: tombol, badge premium, indikator aktif |
+| `accentAlt` | `0xFF4FC3F7` | Sekunder: ikon jam, highlight Santai |
+| `accentGreen` | `0xFF1DB954` | Sukses: snackbar hapus/update berhasil |
+| `textPrimary` | `0xFFF1F1F5` | Judul, nama film |
+| `textSecondary` | `0xFF8E8EA0` | Subjudul, genre |
+| `textMuted` | `0xFF4A4A5C` | Hint, durasi, empty state |
+| `border` | `0xFF22222E` | Border kartu/input 0.5 |
+| `error` | `0xFFE24B4A` | Error banner, tombol hapus |
+| `netflix` | `0xFFE50914` | Badge + chip Netflix |
+| `disney` | `0xFF113CCF` | Badge + chip Disney+ |
+| `vidio` | `0xFF00B4FF` | Badge + chip Vidio |
+| `prime` | `0xFF00A8E1` | Badge + chip Prime |
 
 `ThemeData`: `scaffoldBackgroundColor: bg`, `ColorScheme.dark(primary: accent, secondary: accentAlt, surface: bgCard, error: error)`, `AppBarTheme(bg, elevation 0, title 18/w600)`, `InputDecorationTheme(filled bgSurface, radius 14, border 0.5)`, `ElevatedButtonTheme(bg accent, fg white, radius 14)`, `CardThemeData(bgCard, radius 16)`.
 
@@ -333,13 +379,13 @@ Set-Location streammatch
 flutter pub get
 flutter analyze
 flutter test
-flutter run
+flutter run --dart-define=BASE_URL=http://IP_LAPTOP_KAMU:8000/api --dart-define=MIDTRANS_CLIENT_KEY=Mid-client-xxxx
 ```
 
 Backend & network:
 
 1. Jalankan backend Laravel (contoh `php artisan serve --host=0.0.0.0 --port=8000`).
-2. Sesuaikan `lib/core/config/app_constants.dart`: emulator → `http://10.0.2.2:8000/api`, HP fisik → `http://IP_WIFI_LAPTOP:8000/api`, rilis → `isProduction = true`.
+2. Isi nilai via `--dart-define` (lihat [Konfigurasi](#konfigurasi-appconstants)): emulator → `BASE_URL=http://10.0.2.2:8000/api`, HP fisik → `BASE_URL=http://IP_WIFI_LAPTOP:8000/api`, rilis → tambah `IS_PRODUCTION=true` + `BASE_URL` + `MIDTRANS_CLIENT_KEY` production.
 3. Pastikan HP/emulator satu jaringan dengan laptop jika pakai IP LAN.
 
 Build:
@@ -365,9 +411,27 @@ flutter test
 - Tidak ada komentar kode di `lib/` dan `test/` (disengaja dibersihkan, kecuali `ignore_for_file`).
 - `EpisodeProgressScreen` dan `WatchHistoryScreen` sama-sama berjudul `Riwayat Tontonan` di AppBar; yang dibuka dari menu Profil adalah `EpisodeProgressScreen` (sumber `ProgressService`), sedangkan `WatchHistoryScreen` (sumber lokal `SharedPreferences`) saat ini tidak ada navigasi masuk.
 - Storage ganda disengaja bawaan kode: sensitif di `flutter_secure_storage`, riwayat lokal di `shared_preferences`. Jangan disamakan tanpa migrasi.
-- `assets/images/` dan `assets/lottie/` kosong dan tidak dideklarasikan di `pubspec.yaml`. Tambahkan file + deklarasi jika ingin dipakai.
-- `baseUrl` dev masih IP lokal (`192.168.1.10`) dan `midtransClientKey` sandbox tertulis di kode — pindah ke `--dart-define`/`.env` untuk rilis publik.
+- `assets/lottie/` masih kosong dan tidak dideklarasikan di `pubspec.yaml`. `assets/images/` berisi `banner.svg` untuk README ini. Tambahkan file + deklarasi jika ingin dipakai di aplikasi.
+- `baseUrl` dan `midtransClientKey` dibaca dari `--dart-define` (default placeholder, lihat [Konfigurasi](#konfigurasi-appconstants)). Nilai asli hanya di mesin lokal / CI secrets, tidak di-commit.
 - `DetailScreen` antar film serupa memakai `pushReplacement`, jadi tombol back tidak kembali ke film sebelumnya.
+
+## Keamanan
+
+Repo ini disiapkan untuk publik, jadi nilai asli tidak ditulis di dokumentasi — ganti placeholder di atas dengan nilai dari dashboard masing-masing.
+
+| Secret | Sifat | Aturan |
+|---|---|---|
+| Midtrans **client key** (`Mid-client-...`) | Publishable, memang harus tertanam di aplikasi agar Snap jalan | Boleh ada di kode, tapi jangan dipajang di README. Ambil dari dashboard Midtrans (gunakan key Sandbox untuk dev, key production untuk rilis). |
+| Midtrans **server key** (`Mid-server-...`) | Rahasia, hanya untuk backend | **Jangan pernah** masuk kode Flutter, README, atau git. Hanya disimpan di server Laravel. |
+| Firebase `apiKey` / `appId` / `projectId` | Public by design (tertanam di APK/IPA) | Boleh di repo, tapi aktifkan pembatasan: Android package name + SHA-1, iOS bundle ID, dan API restrictions di Google Cloud Console. |
+| `android/app/google-services.json` | Berisi API key Firebase | Sudah di-`.gitignore` dan di-untrack dari git (file lokal tetap ada agar build jalan); bagikan ke anggota tim via kanal aman, jangan commit ulang. |
+| IP lokal / domain backend | Bukan secret, tapi spesifik lingkungan | Tulis sebagai placeholder (`IP_LAPTOP_KAMU`, `domain-kamu.com`) di docs; nilai asli cukup di kode lokal atau `--dart-define`/`.env` yang di-`.gitignore`. |
+
+Catatan: nilai asli pernah ter-commit di history git. Redaksi README tidak menghapus history — rotasi key di dashboard Midtrans dan pembatasan Firebase adalah perbaikan yang sebenarnya. Contoh pemakaian env:
+
+```powershell
+flutter run --dart-define=BASE_URL=http://IP_LAPTOP_KAMU:8000/api --dart-define=MIDTRANS_CLIENT_KEY=Mid-client-xxxx
+```
 
 ## Troubleshooting
 
@@ -378,3 +442,13 @@ flutter test
 | WebView bayar blank | `snapToken` null / URL salah | Pastikan `createSnapToken` sukses dan buka `vtweb/{snapToken}` |
 | Premium tidak aktif setelah bayar | `verifyPayment` gagal / `is_premium` false | Cek `POST /payment/verify`, lalu restart app agar `isPremium()` baca ulang storage |
 | `flutter pub get` gagal | Cache / versi SDK | `flutter clean`, `flutter pub get`, pastikan Dart `>=3.0.0 <4.0.0` |
+
+---
+
+<div align="center">
+
+Dibangun dengan Flutter · Firebase Auth · Laravel API · Midtrans Snap
+
+**StreamMatch — temukan tontonan yang pas untuk setiap mood.**
+
+</div>
